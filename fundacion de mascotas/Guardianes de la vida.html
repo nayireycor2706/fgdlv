@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardianes de la Vida</title>
+  <style>
+    body { margin: 0; font-family: Arial; background: linear-gradient(180deg, rgb(16, 248, 217), white); color: #fff; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:15px; background:#500238; position:sticky; top:0; }
+    header a { color:#fff; margin:0 10px; text-decoration:none; font-weight:bold; }
+    .hero { text-align:center; padding:80px 20px; }
+    .section { padding:50px 20px; background:rgb(140, 226, 168); margin:20px; border-radius:15px; }
+    h2 { color:yellow; text-align:center; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:#fa78ef; padding:20px; border-radius:15px; color:#000; font-weight:bold; }
+    .card img { width:100%; border-radius:10px; margin-bottom:10px; }
+    button { background:yellow; border:none; padding:10px 15px; border-radius:10px; font-weight:bold; cursor:pointer; }
+    #carritoPanel { position:fixed; top:0; right:-350px; width:300px; height:100%; background:#fff; color:#000; box-shadow:-5px 0 10px rgba(0,0,0,0.4); padding:20px; transition:0.3s; }
+    #carritoPanel h3 { text-align:center; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">🐾 Fundación Animal</div>
+  <nav>
+    <a href="#donaciones">Donaciones</a>
+    <a href="#adopcion">Adopción/Servicio</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#veterinario">Apoyo Vet</a>
+  </nav>
+  <div style="font-size:22px; cursor:pointer;" onclick="abrirCarrito()">🛒 <span id="contadorCarrito" style="font-size:16px;">0</span></div>
+</header><section class="hero">
+  <h1 style="display:flex; justify-content:center; gap:10px; align-items:center;">
+    <span style="animation:move 2s infinite alternate;">🐾</span>
+    Ayudemos a Darles una Segunda Oportunidad
+    <span style="animation:move 2s infinite alternate-reverse;">🐾</span>
+  </h1>
+  <p>Tu apoyo cambia vidas. Adopta, dona o apoya tratamientos veterinarios.</p>
+  <img src="imagenes/R.png" alt="Perrito" style="width:250px; border-radius:15px; margin:10px;">
+  <img src="imagenes/gato_png_by_fvheart_das6sn6-pre.png" alt="gato" style="width:250px; border-radius:15px; margin:10px;">
+  <button>Donar Ahora</button>
+</section><style>
+@keyframes move { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+</style><section id="donaciones" class="section">
+  <h2>Donaciones</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="imagenes/pngtree-money-bag-cartoon-yellow-png-image_9058987.png">
+      Donación única<br><button>Donar</button>
+    </div>
+    <div class="card">
+      <img src="imagenes/hand-give-money-bag-3d-illustration-free-png.png">
+      Donación mensual<br><button>Donar</button>
+    </div>
+    <div class="card">
+      <img src="imagenes/donaciones-en-especie.png">
+      Medicinas y alimento<br><button>Donar</button>
+    </div>
+  </div>
+</section><section id="adopcion" class="section">
+  <h2>Adopción/Servicio</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="imagenes/happy-dog-transparent-background-png.webp">
+      Perritos<br><button>Ver más</button>
+    </div>
+    <div class="card">
+      <img src="imagenes/realistic-computer-drawing-of-a-cat-png.webp">
+      Gatos<br><button>Ver más</button>
+    </div>
+    <div class="card">
+      <img src="imagenes/pngtree-large-dog-meets-tiny-kitten-png-image_12978352.png">
+      Rescate<br><button>Ver más</button>
+    </div>
+  </div>
+</section><section id="tienda" class="section">
+  <h2>Tienda Solidaria</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="imagenes/il_640xN.6077407554_7h2n.webp">
+      Playera<br><button onclick="agregarAlCarrito('Playera')">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="imagenes/R.jpg">
+      Taza<br><button onclick="agregarAlCarrito('Taza')">Comprar</button>
+    </div>
+    <div class="card">
+      <img src="imagenes/1-38.jpeg">
+      Collar<br><button onclick="agregarAlCarrito('Collar')">Comprar</button>
+    </div>
+  </div>
+</section><section id="veterinario" class="section">
+  <h2>Apoyo Veterinario</h2>
+  <p>Ayuda a cubrir tratamientos, esterilizaciones y emergencias de animales rescatados.</p>
+  <button>Apoyar</button>
+</section><div id="carritoPanel">
+  <h3>🛒 Carrito</h3>
+  <ul id="listaCarrito"></ul>
+  <button onclick="cerrarCarrito()">Cerrar</button>
+</div><footer style="text-align:center; padding:20px; background:#a406c4;">
+  © 2025 Guardianes de la Vida — Unidos contra el maltrato
+</footer><script>
+let carrito = [];
+
+function agregarAlCarrito(producto){
+  carrito.push(producto);
+  document.getElementById('contadorCarrito').innerText = carrito.length;
+  actualizarCarrito();
+}
+
+function actualizarCarrito(){
+  let lista = document.getElementById('listaCarrito');
+  lista.innerHTML = '';
+  carrito.forEach(item =>{
+    let li = document.createElement('li');
+    li.innerText = item;
+    lista.appendChild(li);
+  });
+}
+
+function abrirCarrito(){
+  document.getElementById('carritoPanel').style.right = '0';
+}
+
+function cerrarCarrito(){
+  document.getElementById('carritoPanel').style.right = '-350px';
+}
+</script></body>
+</html>
